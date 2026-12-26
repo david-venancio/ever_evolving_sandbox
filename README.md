@@ -16,6 +16,12 @@
  * Actual Functions 4 now :
  * - move with the keyboard and look around with the mouse+right clic
  * 		keys:
+ *       up arrow    : move forward
+ *       down arrow  : move backward
+ *       left arrow  : strafe left
+ *       right arrow : strafe right
+ *       right Ctrl  : lower altitude
+ *       left Shift  : increase altitude
  *
  * - left clic to throw a new ball using the camera direction
  *
