@@ -7,7 +7,7 @@
  * Dynamic multi-heightmap landscape with realistic objects movements
  * rendered in 3D. Objects can be thrown on a map managed by
  * Open Dynamics Engine > http://ode.org
- * Also:
+ * Also Next :
  * 	- transitions between unlimited heightmaps, loaded from BMP files.
  * 	- using one heightmap at a time with morphing from previous one when loading
  * 	. up to you
