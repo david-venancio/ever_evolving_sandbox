@@ -3,7 +3,7 @@
  * Author      : Louis David Ferreira de Campos Venancio
  *				 sun.riders.portugal@gmail.com or dv@3dlibre.com
  *
- ![#1 screenshot]((https://github.com/david-venancio/ever_evolving_sandbox/blob/main/Screenshot_From_2026-12-26_02-52-36.png))
+ ![#1 screenshot](https://github.com/david-venancio/ever_evolving_sandbox/blob/main/Screenshot_From_2026-12-26_02-52-36.png)
  
  * Goal		   : (not there yet)
  *
