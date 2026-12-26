@@ -2,7 +2,9 @@
  * Name        : ever_evolving_sandbox (NOT "vibe coded" with AI)
  * Author      : Louis David Ferreira de Campos Venancio
  *				 sun.riders.portugal@gmail.com or dv@3dlibre.com
- *
+ 
+ ![Eclipse Setup](https://github.com/david-venancio/ever_evolving_sandbox/blob/main/Screenshot_From_2026-12-26_21-41-26.png)
+ 
  ![#1 screenshot](https://github.com/david-venancio/ever_evolving_sandbox/blob/main/Screenshot_From_2026-12-26_02-52-36.png)
  
  ![#2 screenshot](https://github.com/david-venancio/ever_evolving_sandbox/blob/main/Screenshot_From_2026-12-26_02-53-48.png)
@@ -16,7 +18,7 @@
  * Dynamic multi-heightmap landscape with realistic objects movements
  * rendered in 3D. Objects can be thrown on a map managed by
  * Open Dynamics Engine > http://ode.org
- * Also:
+ * Also Next :
  * 	- transitions between unlimited heightmaps, loaded from BMP files.
  * 	- using one heightmap at a time with morphing from previous one when loading
  * 	. up to you
@@ -46,6 +48,7 @@
  * - test bricks with 'v' 'b' and 'n'
  *
  * - press 'r' to reset the scene
+ * - press 'g' to show the X+Y grid
  *
  * I'm really an ex-French IBMer. <3 !
  ******************************************************************************/
