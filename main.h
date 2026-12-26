@@ -19,7 +19,7 @@
 #include <ode/ode.h>
 
 //Defines
-#define		APP_NAME			"Ever_Evolving_Sandbox" // The App Name And Caption
+#define		APP_NAME			"Ever Evolving Sandbox" // The App Name And Caption
 #define		APP_VERSION			"1"
 #define		LOG_FILE			"log.txt"								// The Name Of The Log File
 #define		DEBUG_MODE			false
