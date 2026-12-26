@@ -12,7 +12,6 @@
  * 	- using one heightmap at a time with morphing from previous one when loading
  * 	. up to you
  *
- *
  * Actual Functions 4 now :
  * - move with the keyboard and look around with the mouse+right clic
  * 		keys:
