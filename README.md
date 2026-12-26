@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Name        : ever_evolving_sandbox
+ * Name        : ever_evolving_sandbox (NOT "vibe coded" with AI)
  * Author      : Louis David Ferreira de Campos Venancio
  *				 sun.riders.portugal@gmail.com or dv@3dlibre.com
  *
