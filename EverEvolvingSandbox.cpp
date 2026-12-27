@@ -1,7 +1,7 @@
 /*******************************************************************************
  * Name		: ever_evolving_sandbox
  * Author	: Louis David Ferreira de Campos Venancio
- * E-mail	: sun.rider.portugal@gmail.com or dv@3dlibre.com
+ * E-mail	: sun.riders.portugal@gmail.com or dv@3dlibre.com
  * Date		: 2026.12.26 = release on github (long time effort)
  * -----------------------------------------------------------------------------
  * Goal		: (not there yet)
@@ -18,6 +18,7 @@
  *
  * Actual Functions
  * -----------------------------------------------------------------------------
+ * - heihtmap loaded from a BMP file and used as a terrain for ODE
  * - move with the keyboard and look around with the mouse+right clic
  * 		keys:
  *       up arrow    : move forward
@@ -28,12 +29,12 @@
  *       right Shift  : increase altitude
  *
  * - left clic to throw a new ball using the camera direction
- * - heihtmap loaded from a BMP file and used as a terrain for ODE
  * - a second image is used as a texture for the terrain (not working) (TO DO)
  * - test tower with textured bricks (linked together or not) : (bugged)
  * 		t: small tower
  *		y: medium tower
  *		u: big tower
+ 
  * - test bricks with 'v' 'b' and 'n'
  * - press 'r' to reset the scene
  * - press 'g' to show the X+Y grid
@@ -59,7 +60,16 @@
  *  IDE: Eclipse CDT
  *  CPU: x86_64
  *
- * PS: I'm really an ex-French IBMer. 1999 LAN-Arena.com Paris Co-Founder <3 !
+ * >>> I'm really an ex-French IBMer. 1999 LAN-Arena.com Paris Co-Founder <3 !
+ *
+ * Head to my Patreon page if you like this work and support ! Got more under
+ * the hood has you can see in the screenshots.
+ * 
+ * Links :
+ *			****	https://www.patreon.com/cw/meta_4	****
+ *			****	https://www.3dlibre.com		(down)	****
+ *			****	http://david.venancio.free.fr		****
+ *			****	https://github.com/david-venancio/ever_evolving_sandbox/
  ******************************************************************************/
 #ifdef WIN32
 	#include <windows.h>
