@@ -16,7 +16,7 @@
  * 	- up to you
  *
  *
- * Actual Functiona
+ * Actual Functions
  * -----------------------------------------------------------------------------
  * - move with the keyboard and look around with the mouse+right clic
  * 		keys:
