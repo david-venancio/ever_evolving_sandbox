@@ -35,7 +35,7 @@
  *       left arrow  : strafe left
  *       right arrow : strafe right
  *       right Ctrl  : lower altitude
- *       left Shift  : increase altitude
+ *       right Shift  : increase altitude
  *
  * - left clic to throw a new ball using the camera direction
  * - heihtmap loaded from a BMP file and used as a terrain for ODE
