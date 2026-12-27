@@ -5,6 +5,8 @@
 
  Screenshots   :
  ![Eclipse CDT Setup](https://github.com/david-venancio/ever_evolving_sandbox/blob/main/eclipse_cdt_IDE.png)
+
+ ![Eclipse CDT Project Setup: Linker](https://github.com/david-venancio/ever_evolving_sandbox/blob/main/eclipse_cdt_project_setup.linker.png)
  
  ![Start Screen](https://github.com/david-venancio/ever_evolving_sandbox/blob/main/start_screen.png)
 
