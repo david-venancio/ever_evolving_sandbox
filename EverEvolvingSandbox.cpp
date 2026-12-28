@@ -62,7 +62,7 @@
  *  IDE: Eclipse CDT
  *  CPU: x86_64
  *
- * >>> I'm really an ex-French IBMer. 1999 LAN-Arena.com Paris Co-Founder <3 !
+ * >>> I'm really a ex-IBMer. 1999 LAN-Arena.com Paris Co-Founder ! <3 !
  *
  * Head to my Patreon page if you like this work and support ! Got more under
  * the hood has you can see in the screenshots.
