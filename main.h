@@ -7,27 +7,27 @@
 
 
 // Includes
-#ifdef WIN32
-	#include <windows.h>										// We Need The Windows Header
-#else														// Otherwhise
-	#include <stdio.h>											// We Only Need The Standard IO Header
+#ifdef WIN32			//broken, don't use it.
+	#include <windows.h>
+#else
+	#include <stdio.h>
 	#include <fenv.h>	//Floating point exceptions management  http://www.jayconrod.com/posts/33/trapping-floating-point-exceptions-in-linux
 #endif
 #include <GL/gl.h>
-#include <SDL2/SDL.h>											// The SDL Header Of Course :)
+#include <SDL2/SDL.h>
 #define dDOUBLE
 #include <ode/ode.h>
 
 //Defines
-#define		APP_NAME			"Ever Evolving Sandbox" // The App Name And Caption
-#define		APP_VERSION			"1"
-#define		LOG_FILE			"log.txt"								// The Name Of The Log File
-#define		DEBUG_MODE			false
+#define		APP_NAME			"Ever Evolving Sandbox"
+#define		APP_VERSION			"1.04"
+#define		LOG_FILE			"log.txt"	//broken
+#define		DEBUG_MODE			true
 #define		DRAW_3D_GRID		true
 
-#define		SCREEN_WIDTH		1024
-#define		SCREEN_HEIGHT		768								// We want our screen height 600 pixels
-#define		SCREEN_DEPTH		32									// We want 16 bits per pixel
+#define		SCREEN_WIDTH		1024	//defaults
+#define		SCREEN_HEIGHT		768
+#define		SCREEN_DEPTH		32
 
 #define 	WORD_GRAVITY 		-9.81f	//earth 9.81
 #define 	MAX_WORLD_OBJECTS	10000
@@ -43,21 +43,21 @@
 #define		FULLSCREEN_ASK		1
 #define		OPENGL_CAMERA_FOV	110.0f
 #define		OPENGL_CAMERA_MAX_VIEW_DISTANCE		2000
-#define		MESH_RESOLUTION		2.0f									// Pixels Per Vertex
-#define		MESH_HEIGHTSCALE	0.4f									// Mesh Height Scale
+#define		MESH_RESOLUTION		2.0f						// Pixels Per Vertex
+#define		MESH_HEIGHTSCALE	0.39f						// Mesh Height Scale
 
 #define		DEFAULT_MOVEMENT_SPEED	0.08f
-#define		DEFAULT_KEYBOARD_DELAY	0.5f
+#define		DEFAULT_KEYBOARD_DELAY	0.5f					//in seconds
 // Data Types
-typedef struct												// We Use A Struct To Hold Application Runtime Data
+typedef struct					// We Use A Struct To Hold Application Runtime Data
 {
-	bool Visible;											// Is The Application Visible? Or Iconified?
-	bool MouseFocus;										// Is The Mouse Cursor In The Application Field?
-	bool KeyboardFocus;										// Is The Input Focus On Our Application?
+	bool Visible;				// Is The Application Visible? Or Iconified?
+	bool MouseFocus;			// Is The Mouse Cursor In The Application Field?
+	bool KeyboardFocus;			// Is The Input Focus On Our Application?
 }
-	S_AppStatus;											// We Call It S_AppStatus
+	S_AppStatus;				// We Call It S_AppStatus
 
-const float PI = 3.14159f;							// Create a constant for PI
+const float PI = 3.14159f;		// Create a constant for Pi
 
 struct CVector3
 {
