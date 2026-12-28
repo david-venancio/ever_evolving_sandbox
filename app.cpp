@@ -54,6 +54,7 @@ time_t		curTime,
 float		FPS, keyboard_delay=DEFAULT_KEYBOARD_DELAY;
 bool		isLastKey_processed = false,
 			draw_grid;
+float 		speed = DEFAULT_MOVEMENT_SPEED;
 
 //sons
 char 		*soundfile;
@@ -115,30 +116,30 @@ public:
 
 class CMesh
 {
-public:
-	// Mesh Data
-	GLuint			m_nVertexCount;								// Vertex Count
-	CVert*			m_pVertices;								// Vertex Data
-	CTexCoord*		m_pTexCoords;								// Texture Coordinates
-	unsigned int	m_nTextureId;								// Texture ID
+	public:
+		// Mesh Data
+		GLuint			m_nVertexCount;								// Vertex Count
+		CVert*			m_pVertices;								// Vertex Data
+		CTexCoord*		m_pTexCoords;								// Texture Coordinates
+		unsigned int	m_nTextureId;								// Texture ID
 
-	// Vertex Buffer Object Names
-	unsigned int	m_nVBOVertices;								// Vertex VBO Name
-	unsigned int	m_nVBOTexCoords;							// Texture Coordinate VBO Name
+		// Vertex Buffer Object Names
+		unsigned int	m_nVBOVertices;								// Vertex VBO Name
+		unsigned int	m_nVBOTexCoords;							// Texture Coordinate VBO Name
 
-	// Temporary Data
-	SDL_Surface* m_pTextureImage;							// Heightmap Data
+		// Temporary Data
+		SDL_Surface* m_pTextureImage;							// Heightmap Data
 
-public:
-	CMesh();													// Mesh Constructor
-	~CMesh();													// Mesh Deconstructor
+	public:
+		CMesh();													// Mesh Constructor
+		~CMesh();													// Mesh Deconstructor
 
-	// Heightmap Loader
-	bool LoadHeightmap( char* szPath, float flHeightScale, float flResolution );
-	// Single Point Height
-	float PtHeight( int nX, int nY );
-	// VBO Build Function
-	void BuildVBOs();
+		// Heightmap Loader
+		bool LoadHeightmap( char* szPath, float flHeightScale, float flResolution );
+		// Single Point Height
+		float PtHeight( int nX, int nY );
+		// VBO Build Function
+		void BuildVBOs();
 };
 
 bool		g_fVBOSupported = false;							// ARB_vertex_buffer_object supported?
@@ -745,21 +746,18 @@ void Deinitialize(void)
 
 void AppUpdate(Uint32 Milliseconds, SDL_Keysym* Key, bool keyboard_focus)
 {
-	// keyboard_focus = 1 => check keysym
-	//  else animate the world !
-
- 	float speed = DEFAULT_MOVEMENT_SPEED; // keyboard_delay= 100;
-	curTime = time(NULL);
+ 	curTime = time(NULL);
 	sprintf( szCurTime, "%s", ctime(&curTime));
-	//if(DEBUG_MODE) SDL_Log("%s app update", szCurTime);
 
 	if(Milliseconds>0){
 		FPS = 1000/Milliseconds;
 	}
+	//keyboard management = answering to user input
+	if (curTime - lastkeyTime > keyboard_delay) {
+		//keys with no repeat allowed and needing some delay for app security
+		lastkeyTime = curTime;
 
-	if(keyboard_focus == true){
-		//if (curTime - lastkeyTime > keyboard_delay) {
-		//	lastkeyTime = curTime;
+		if(keyboard_focus == true){
 			switch (Key->scancode) {
 				case SDL_SCANCODE_ESCAPE:
 					TerminateApplication();
@@ -767,30 +765,19 @@ void AppUpdate(Uint32 Milliseconds, SDL_Keysym* Key, bool keyboard_focus)
 				case SDL_SCANCODE_F1:
 					ToggleFullscreen();
 					break;
-				case SDL_SCANCODE_UP:
-					g_Camera.MoveCamera(speed);
-					break;
-				case SDL_SCANCODE_DOWN:
-					g_Camera.MoveCamera(-speed);
-					break;
-				case SDL_SCANCODE_LEFT:
-					g_Camera.StrafeCamera(-speed);
-					break;
-				case SDL_SCANCODE_RIGHT:
-					g_Camera.StrafeCamera(speed);
-					break;
-				case SDL_SCANCODE_RSHIFT:
-					g_Camera.ClimbCamera(speed);
-					break;
-				case SDL_SCANCODE_RCTRL:
-					g_Camera.LowerCamera(speed);
-					break;
 
 				case SDL_SCANCODE_R:
 					metaworld1->reset();
 					break;
 				case SDL_SCANCODE_T:
-					//BuildTower(int bricks, float brick_angle, float tower_diameter, float brick_size, float brick_mass, int bricks_per_layer)
+					/* how to call BuildTower(
+							int bricks, 			// Number of bricks
+							float brick_angle,
+							float tower_diameter,
+							float brick_size,
+							float brick_mass,
+							int bricks_per_layer)
+					*/
 					BuildTower(20, 0.0f, 2.0f, 0.5f, 1.0f, 5);
 					break;
 				case SDL_SCANCODE_Y:
@@ -820,19 +807,38 @@ void AppUpdate(Uint32 Milliseconds, SDL_Keysym* Key, bool keyboard_focus)
 					break;
 			}
 			isLastKey_processed = true;
-		//}
-	}
+		}
+	}else{
+		//keys with allowed repeat
+		if(keyboard_focus == true){
+			switch (Key->scancode) {
+				case SDL_SCANCODE_UP:
+					g_Camera.MoveCamera(speed);
+					break;
+				case SDL_SCANCODE_DOWN:
+					g_Camera.MoveCamera(-speed);
+					break;
+				case SDL_SCANCODE_LEFT:
+					g_Camera.StrafeCamera(-speed);
+					break;
+				case SDL_SCANCODE_RIGHT:
+					g_Camera.StrafeCamera(speed);
+					break;
+				case SDL_SCANCODE_RSHIFT:
+					g_Camera.ClimbCamera(speed);
+					break;
+				case SDL_SCANCODE_RCTRL:
+					g_Camera.LowerCamera(speed);
+					break;
 
-	/* old code
-		if( App_Keys[SDLK_g] && curTime - lastkeyTime > keyboard_delay) {
-			lastkeyTime = curTime;
-			if (draw_grid){
-				draw_grid = false;
-			}else{
-				draw_grid = true;
+				default: if(DEBUG_MODE) SDL_Log("unknown input");
+					break;
 			}
 		}
+	}
 
+
+	/* old code to play sounds. broken. (was F2 ad F3 keys)
 		if( App_Keys[SDLK_F2] && curTime - lastkeyTime > keyboard_delay ) {	// SON !
 			if(DEBUG_MODE) printf("sound 1\n");
 			//CSoundBank::SoundControl.Play(SoundA);
@@ -843,15 +849,10 @@ void AppUpdate(Uint32 Milliseconds, SDL_Keysym* Key, bool keyboard_focus)
 			//CSoundBank::SoundControl.Play(SoundB);
 			lastkeyTime = curTime;
 		}
-
-	}
 	*/
-	//if(Milliseconds>0){
-		//if(DEBUG_MODE) printf("milliseconds : %d\n", Milliseconds);
-		metaworld1->update();					// Call to world update (par david)
-	//}
-	angle += Milliseconds / 5.0f;						// Update Angle Based On The Clock
-	g_Camera.Update();											// Update the camera every frame
+	metaworld1->update();						// Call to world update (by david)
+	angle += Milliseconds / 5.0f;				// Update Angle Based On The Clock
+	g_Camera.Update();							// Update the camera every frame
 }
 
 void UpdateCamera(Uint16 mouse_x, Uint16 mouse_y){
@@ -1030,7 +1031,7 @@ void Draw2D(SDL_Surface *S)
 }
 
 
-/////////////////////////////////////////////////////////////////////////// HeightMAP code
+///////////////////////////////////////////////////////////////// HeightMAP code
 
 CMesh :: CMesh()
 {
