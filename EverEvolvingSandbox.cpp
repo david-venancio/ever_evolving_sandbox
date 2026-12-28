@@ -18,7 +18,7 @@
  *
  * Actual Functions
  * -----------------------------------------------------------------------------
- * - heihtmap loaded from a BMP file and used as a terrain for ODE
+ * - heightmap loaded from a BMP file and used as a terrain for ODE
  * - move with the keyboard and look around with the mouse+right clic
  * 		keys:
  *       up arrow    : move forward
@@ -39,7 +39,7 @@
  * - press 'r' to reset the scene
  * - press 'g' to show the X+Y grid
  * 		the X+Y grid is visible outside of the heightmap or under it
- * 		use right Ctrl to go under the heighmap
+ * 		use right Ctrl to go under the heightmap
  *
  *
  * How-to compile
