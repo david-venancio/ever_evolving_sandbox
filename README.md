@@ -51,4 +51,34 @@
  * 		    the X+Y grid is visible outside of the heightmap or under it
  * 		    use right Ctrl to go under the heightmap
  *
+ * How-to compile
+ * -----------------------------------------------------------------------------
+ * Includes :
+ * 		gl.h
+ * 		glu.h
+ * 		SDL2.h
+ * 		SDL_image.h
+ * 		SDL_mixer.h
+ * 		SDL_opengl.h
+ * 		ode.h
+ *
+ * Libraries :
+ *   -lGL -lSDL2_image -lSDL2 -lSDL2_mixer -lGLU -lode
+ *
+ * This is a version developped on :
+ *  OS: Linux Ubuntu (Debian based)
+ *  Windowing : Wayland
+ *  IDE: Eclipse CDT
+ *  CPU: x86_64
+ *
+ * >>> I'm really an ex-French IBMer. 1999 LAN-Arena.com Paris Co-Founder <3 !
+ *
+ * Head to my Patreon page if you like this work and support ! Got more under
+ * the hood has you can see in the screenshots.
+ *
+ * Links :
+ *			****	https://www.patreon.com/cw/meta_4	****
+ *			****	https://www.3dlibre.com		(down)	****
+ *			****	http://david.venancio.free.fr		****
+ *			****	https://github.com/david-venancio/ever_evolving_sandbox/
  ******************************************************************************/
