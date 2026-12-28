@@ -51,6 +51,8 @@
  * 		    the X+Y grid is visible outside of the heightmap or under it
  * 		    use right Ctrl to go under the heightmap
  *
+ ![Complex Objects](https://github.com/david-venancio/ever_evolving_sandbox/blob/main/complex_objects.png)
+ 
  * How-to compile
  * -----------------------------------------------------------------------------
  * Includes :
