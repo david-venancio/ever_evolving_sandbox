@@ -34,10 +34,12 @@
  * 		t: small tower
  *		y: medium tower
  *		u: big tower
- 
+
  * - test bricks with 'v' 'b' and 'n'
  * - press 'r' to reset the scene
  * - press 'g' to show the X+Y grid
+ * 		the X+Y grid is visible outside of the heightmap or under it
+ * 		use right Ctrl to go under the heighmap
  *
  *
  * How-to compile
@@ -64,7 +66,7 @@
  *
  * Head to my Patreon page if you like this work and support ! Got more under
  * the hood has you can see in the screenshots.
- * 
+ *
  * Links :
  *			****	https://www.patreon.com/cw/meta_4	****
  *			****	https://www.3dlibre.com		(down)	****
