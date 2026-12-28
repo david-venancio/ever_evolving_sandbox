@@ -790,10 +790,23 @@ void AppUpdate(Uint32 Milliseconds, SDL_Keysym* Key, bool keyboard_focus)
 					metaworld1->reset();
 					break;
 				case SDL_SCANCODE_T:
-					BuildTower(10, 0.0f, 0.5f, 0.5f, 1.0f, 10);
+					//BuildTower(int bricks, float brick_angle, float tower_diameter, float brick_size, float brick_mass, int bricks_per_layer)
+					BuildTower(20, 0.0f, 2.0f, 0.5f, 1.0f, 5);
+					break;
+				case SDL_SCANCODE_Y:
+					BuildTower(40, 0.0f, 2.0f, 0.5f, 1.0f, 5);
+					break;
+				case SDL_SCANCODE_U:
+					BuildTower(80, 0.0f, 2.0f, 0.5f, 1.0f, 5);
+					break;
+				case SDL_SCANCODE_V:
+					AddBrick(0.05f);
 					break;
 				case SDL_SCANCODE_B:
-					AddBrick(0.05f);
+					AddBrick(2.0f);
+					break;
+				case SDL_SCANCODE_N:
+					AddBrick(4.0f);
 					break;
 				case SDL_SCANCODE_G:
 					if (draw_grid){
@@ -916,11 +929,11 @@ void Draw3D()
 		/***************************************************************************
 		OBJETS
 		***************************************************************************/
-		//if(DEBUG_MODE) printf("*** Renderer: drawing objects\n");
+		//if(DEBUG_MODE) printf("*** Renderer: drawing objects\n");	//too much log
 		for(ks=0; ks < metaworld1->active_objects_count; ks++){
 			metaworld1->objects[ks]->drawobject();
 		}
-		//if(DEBUG_MODE) printf("*** Renderer: drawing bullets\n");
+		//if(DEBUG_MODE) printf("*** Renderer: drawing bullets\n"); //too much log
 		for(ks=0; ks < metaworld1->bullets_count; ks++){
 			metaworld1->bullets[ks]->drawobject();
 		}
@@ -929,18 +942,21 @@ void Draw3D()
 	glLoadIdentity();
 		Draw3DPointer(pointer_x, pointer_y, pointer_z, angle);
 		//draw direction line
-		//glDisable(GL_BLEND);
-		//glPushMatrix();
-		/*glBegin(GL_LINES);
-			//glBindTexture( GL_TEXTURE_2D, 0 );
-			glColor4f(0.0f , 0.0f, 255.0f, 1.0f);
-			glVertex3i(camera_m_vPosition.x, camera_m_vPosition.y, camera_m_vPosition.z);
-			glVertex3i(camera_m_vView.x, camera_m_vView.y, camera_m_vView.z);
-
-			//glVertex3i(pointer_x, pointer_y, pointer_z);
-		glEnd();*/
-		//glPopMatrix();
-		//glEnable(GL_BLEND);
+		if(DEBUG_MODE){	//used to work, needs some fixing
+			glDisable(GL_BLEND);
+			glPushMatrix();
+			glBegin(GL_LINES);
+				//glBindTexture( GL_TEXTURE_2D, 0 );
+				glColor4f(0.0f , 0.0f, 255.0f, 1.0f);
+				//line start
+				glVertex3i(camera_m_vPosition.x, camera_m_vPosition.y, camera_m_vPosition.z);
+				//line end
+				glVertex3i(camera_m_vView.x, camera_m_vView.y, camera_m_vView.z);
+				//glVertex3i(pointer_x, pointer_y, pointer_z);
+			glEnd();
+			glPopMatrix();
+			glEnable(GL_BLEND);
+		}
 		Draw3D_HUD(hud_start_x, hud_start_y+0.25f, -1.0f, angle);
 
 		glPrint(hud_start_x, hud_start_y, 0,"%s / v%s", APP_NAME, APP_VERSION);
@@ -1510,6 +1526,7 @@ bool BuildTower(int bricks, float brick_angle, float tower_diameter, float brick
     	metaworld1->objects[array_offset+ktest]->y = ystart+yoffset;
     	metaworld1->objects[array_offset+ktest]->z = zstart+zoffset;
 
+    	//object orientation
     	/*metaworld1->objects[array_offset+ktest]->x_look_vector = xstart;
     	metaworld1->objects[array_offset+ktest]->y_look_vector = ystart;
     	metaworld1->objects[array_offset+ktest]->z_look_vector = zstart;
