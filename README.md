@@ -38,18 +38,18 @@
  *       left arrow  : strafe left
  *       right arrow : strafe right
  *       right Ctrl  : lower altitude
- *       right Shift  : increase altitude
+ *       right Shift : increase altitude
  * - left clic to throw a new ball using the camera direction
  * - a second image is used as a texture for the terrain (not working) (TO DO)
  * - test tower with textured bricks (linked together or not) : (bugged)
- * 		    t: small tower
- *		     y: medium tower
- *		     u: big tower
+ *       t: small tower
+ *       y: medium tower
+ *       u: big tower
  * - test bricks with 'v' 'b' and 'n'
  * - press 'r' to reset the scene
  * - press 'g' to show the X+Y grid
  * 		    the X+Y grid is visible outside of the heightmap or under it
- * 		    use right Ctrl to go under the heightmap
+ * 		    use 'lower altitude' to go under the heightmap
  *
  ![Complex Objects](https://github.com/david-venancio/ever_evolving_sandbox/blob/main/complex_objects.png)
  
