@@ -75,6 +75,9 @@
  *  IDE: Eclipse CDT
  *  CPU: x86_64
  *
+ * Install : uncompress the data archives in a directory called "data"
+ * Actual version : EES_1-02b_data.zip
+ *
  * >>> I'm really an ex-French IBMer. 1999 LAN-Arena.com Paris Co-Founder <3 !
  *
  * Head to my Patreon page if you like this work and support ! Got more under
