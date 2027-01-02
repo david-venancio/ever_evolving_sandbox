@@ -1,7 +1,9 @@
+![Playground](https://github.com/david-venancio/ever_evolving_sandbox/blob/main/last_heightmap_playground.png)
+
 /*******************************************************************************
  * Name		: ever_evolving_sandbox
  * Author	: Louis David Ferreira de Campos Venancio
- * E-mail	: sun.riders.portugal@gmail.com or dv@3dlibre.com
+ * E-mail	: meta_4@3dlibre.com
  * Date		: 2026.12.26 = release on github (long time effort)
  * -----------------------------------------------------------------------------
 
